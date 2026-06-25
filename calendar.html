@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festival Calendar</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    color:#333;
+}
+
+.calendar{
+    width:350px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+    padding:10px;
+    width:80%;
+    font-size:16px;
+}
+
+button{
+    padding:10px 20px;
+    background:#ff9800;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e68900;
+}
+
+#festivalCard{
+    margin-top:20px;
+    display:none;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#festivalImg{
+    width:300px;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Indian Festival Calendar 🎉</h1>
+
+<div class="calendar">
+    <input type="date" id="festivalDate">
+    <br><br>
+    <button onclick="showFestival()">Show Festival</button>
+</div>
+
+<div id="festivalCard">
+    <h2 id="festivalName"></h2>
+    <img id="festivalImg" src="" alt="Festival Image">
+</div>
+
+<script>
+
+const festivals = {
+    "2026-01-14": {
+        name: "Makar Sankranti",
+        image: "https://images.unsplash.com/photo-1513151233558-d860c5398176"
+    },
+    "2026-03-04": {
+        name: "Holi",
+        image: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce"
+    },
+    "2026-08-15": {
+        name: "Independence Day",
+        image: "https://images.unsplash.com/photo-1594381898411-846e7d193883"
+    },
+    "2026-08-29": {
+        name: "Raksha Bandhan",
+        image: "https://images.unsplash.com/photo-1629196911514-cfd8d628ba9d"
+    },
+    "2026-11-08": {
+        name: "Diwali",
+        image: "https://images.unsplash.com/photo-1604423474706-0f1d77c2f7f2"
+    },
+    "2026-12-25": {
+        name: "Christmas",
+        image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543"
+    }
+};
+
+function showFestival(){
+    let date = document.getElementById("festivalDate").value;
+    let card = document.getElementById("festivalCard");
+
+    if(festivals[date]){
+        document.getElementById("festivalName").innerText =
+            festivals[date].name;
+        document.getElementById("festivalImg").src =
+            festivals[date].image;
+        card.style.display = "block";
+    }else{
+        card.style.display = "block";
+        document.getElementById("festivalName").innerText =
+            "No Festival Found";
+        document.getElementById("festivalImg").src =
+            "https://via.placeholder.com/300x200?text=No+Festival";
+    }
+}
+</script>
+
+</body>
+</html>
